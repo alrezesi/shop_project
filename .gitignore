@@ -31,6 +31,3 @@ dmypy.json
 # OS
 .DS_Store
 Thumbs.db
-
-# Project specific
-data/*.csv   # (اختیاری: اگر نمی‌خواهید CSVها در GitHub بروند، این خط را فعال کنید)
