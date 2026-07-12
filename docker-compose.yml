@@ -1,0 +1,17 @@
+version: '3.8'
+
+services:
+  app:
+    build: .
+    container_name: shop_enterprise_app
+    ports:
+      - "8000:8000"
+    volumes:
+      # Mount the entire project for live code reload (development)
+      - .:/app
+      # Persist SQLite data outside the container
+      - ./data:/app/data
+    environment:
+      - DATABASE_URL=sqlite:///./data/store.db
+      - DEBUG=True
+    command: uvicorn app.main:app --host 0.0.0.0 --port 8000 --reload
